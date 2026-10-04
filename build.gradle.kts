@@ -73,6 +73,11 @@ allprojects {
         }
     }
 
+    // Geary publishes for JVM 25 while this project targets 21; it is compile only, so relax the variant check
+    configurations.compileClasspath {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25) }
+    }
+
     dependencies {
         compileOnly(fileTree("${project.rootDir}/lib") { include("*.jar") })
 
@@ -82,7 +87,7 @@ allprojects {
         compileOnly("io.th0rgal:oraxen:1.182.0")
         compileOnly("com.nexomc:nexo:1.4.0")
         compileOnly("com.github.LoneDev6:API-ItemsAdder:3.6.3-beta-14")
-        compileOnly("com.mineinabyss:geary-papermc:0.31.0-dev.4")
+        compileOnly("com.mineinabyss:geary-papermc:0.34.1-dev.1")
         compileOnly("it.unimi.dsi:fastutil:8.5.15")
         compileOnly("com.denizenscript:denizen:1.2.7-SNAPSHOT")
         compileOnly("io.lumine:Mythic-Dist:5.8.0")
