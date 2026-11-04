@@ -8,6 +8,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class NMSHandlers {
 
@@ -29,6 +31,7 @@ public class NMSHandlers {
     private static NMSHandler handler;
     @Getter
     private static MinecraftVersion version;
+    private static final Pattern MINECRAFT_VERSION_PATTERN = Pattern.compile("^\\d+(?:\\.\\d+)*");
 
     public static boolean isVersionSupported() {
         return getVersion() != null;
@@ -106,13 +109,10 @@ public class NMSHandlers {
         }
     }
 
+    // Keeps only the leading numeric version, dropping suffixes such as "-R0.1-SNAPSHOT", ".build.51-beta" or "-local"
     private static String getMinecraftVersion(String bukkitVersion) {
-        String minecraftVersion = bukkitVersion.substring(0, bukkitVersion.indexOf('-')); // Legacy-wise this is enough
-        if (minecraftVersion.contains("build")) {
-            // Paper new 26.1+ versioning system; Ex. 26.1.2.build.51-beta
-            minecraftVersion = minecraftVersion.substring(0, minecraftVersion.indexOf(".build"));
-        }
-        return minecraftVersion;
+        Matcher matcher = MINECRAFT_VERSION_PATTERN.matcher(bukkitVersion);
+        return matcher.find() ? matcher.group() : bukkitVersion;
     }
 
     private record MinecraftVersionInformation(String internalReference, boolean supported) {}

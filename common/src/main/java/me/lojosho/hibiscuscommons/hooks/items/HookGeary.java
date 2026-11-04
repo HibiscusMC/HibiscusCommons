@@ -26,7 +26,8 @@ public class HookGeary extends Hook {
      */
     @Override
     public ItemStack getItem(@NotNull String itemId) {
-        if (itemTracking == null) itemTracking = GearyPluginKt.getGearyPaper().getFeatures().get(ItemTrackingKt.getItemTracking());
+        // Item tracking is a per-world addon, not a plugin feature, so it has to come from a geary world
+        if (itemTracking == null) itemTracking = GearyPluginKt.getGearyPaper().getWorldManager().getGlobal().getAddon(ItemTrackingKt.getItemTracking());
         PrefabKey prefabKey = PrefabKey.Companion.ofOrNull(itemId);
         if (prefabKey == null) return null;
         return itemTracking.createItem(prefabKey, null);
