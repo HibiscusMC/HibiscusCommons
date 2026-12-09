@@ -126,7 +126,7 @@ allprojects {
     }
 }
 
-val nmsVersions = listOf(":v1_21_R3", ":v1_21_R4", ":v1_21_R5", ":v1_21_R6", ":v1_21_R7", ":v26_1_R1", ":v26_2_R1", ":v26_3_R1")
+val nmsVersions = listOf(":v1_21_R3", ":v1_21_R4", ":v1_21_R5", ":v1_21_R6", ":v1_21_R7", ":v26_1_R1", ":v26_2_R1", ":v26_3_R1", ":v26_4_R1")
 
 dependencies {
     implementation(project(path = ":common"))

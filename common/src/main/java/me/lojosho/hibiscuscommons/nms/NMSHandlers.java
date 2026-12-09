@@ -26,6 +26,7 @@ public class NMSHandlers {
         put(MinecraftVersion.v26_1_2, new MinecraftVersionInformation("v26_1_R1", true));
         put(MinecraftVersion.v26_2, new MinecraftVersionInformation("v26_2_R1", true));
         put(MinecraftVersion.v26_3, new MinecraftVersionInformation("v26_3_R1", true));
+        put(MinecraftVersion.v26_4, new MinecraftVersionInformation("v26_4_R1", true));
     }};
 
     private static NMSHandler handler;
