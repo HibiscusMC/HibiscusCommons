@@ -24,6 +24,7 @@ public enum MinecraftVersion {
     v26_2,
     v26_3,
     v26_4,
+    v26_4_1,
     ;
 
     public boolean isHigher(MinecraftVersion other) {
