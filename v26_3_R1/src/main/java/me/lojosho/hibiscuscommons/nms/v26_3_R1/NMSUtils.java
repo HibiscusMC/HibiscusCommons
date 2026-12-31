@@ -160,6 +160,7 @@ public class NMSUtils implements me.lojosho.hibiscuscommons.nms.NMSUtils {
         display.addProperty("announce_to_chat", false);
         display.addProperty("show_toast", true);
         display.addProperty("hidden", true);
+        display.addProperty("background", "minecraft:gui/advancements/backgrounds/stone");
 
         json.add("display", display);
 
